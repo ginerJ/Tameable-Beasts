@@ -5,11 +5,10 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mixins.tameablebeasts.refmap.json",
   "mixins": [
-    "BrushItemMixin",
-    "RabbitScaredScarecrowMixin"
+    "RabbitScaredScarecrowMixin",
+    "BrushItemMixin"
   ],
   "client": [
-    "ClientPacketListenerMixin",
     "RidingJumpGuiMixin"
   ],
   "server": []

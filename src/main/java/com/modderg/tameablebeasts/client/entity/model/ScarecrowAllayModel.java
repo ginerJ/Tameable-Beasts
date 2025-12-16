@@ -1,26 +1,19 @@
 package com.modderg.tameablebeasts.client.entity.model;
 
-import com.modderg.tameablebeasts.TameableBeasts;
 import com.modderg.tameablebeasts.client.entity.TBGeoModel;
 import com.modderg.tameablebeasts.server.entity.ScarecrowAllayEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.model.GeoModel;
 
 public class ScarecrowAllayModel extends TBGeoModel<ScarecrowAllayEntity> {
+   public ResourceLocation getModelResource(ScarecrowAllayEntity entity) {
+      return ResourceLocation.fromNamespaceAndPath("tameablebeasts", "geo/scarecrow_allay.geo.json");
+   }
 
-    @Override
-    public ResourceLocation getModelResource(ScarecrowAllayEntity entity) {
-        return new ResourceLocation(TameableBeasts.MOD_ID, "geo/scarecrow_allay.geo.json");
-    }
+   public ResourceLocation getTextureResource(ScarecrowAllayEntity entity) {
+      return ResourceLocation.fromNamespaceAndPath("tameablebeasts", "textures/entity/scarecrow_allay" + entity.getTextureID() + ".png");
+   }
 
-    @Override
-    public ResourceLocation getTextureResource(ScarecrowAllayEntity entity) {
-        return new ResourceLocation(TameableBeasts.MOD_ID, "textures/entity/scarecrow_allay"+ entity.getTextureID() +".png");
-    }
-
-    @Override
-    public ResourceLocation getAnimationResource(ScarecrowAllayEntity entity) {
-        return new ResourceLocation(TameableBeasts.MOD_ID, "animations/scarecrow_allay.animation.json");
-    }
+   public ResourceLocation getAnimationResource(ScarecrowAllayEntity entity) {
+      return ResourceLocation.fromNamespaceAndPath("tameablebeasts", "animations/scarecrow_allay.animation.json");
+   }
 }

@@ -9,12 +9,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Rabbit.class)
-public class RabbitScaredScarecrowMixin {
+@Mixin({Rabbit.class})
+public abstract class RabbitScaredScarecrowMixin extends Rabbit {
 
-    @Inject(method = "registerGoals", at = @At("HEAD"))
-    protected void registerGoals(CallbackInfo ci) {
-        ((Mob) (Object) this).goalSelector.addGoal(4, new AvoidEntityGoal<>( (Rabbit) (Object) this, ScarecrowAllayEntity.class, 8.0F, 2.2D, 2.2D));
-    }
+   protected RabbitScaredScarecrowMixin() {
+      super(null, null);
+   }
+
+   @Inject(
+      method = {"registerGoals"},
+      at = {@At("HEAD")}
+   )
+   protected void registerGoals(CallbackInfo ci) {
+      this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, ScarecrowAllayEntity.class, 8.0F, 2.2, 2.2));
+   }
 }
-

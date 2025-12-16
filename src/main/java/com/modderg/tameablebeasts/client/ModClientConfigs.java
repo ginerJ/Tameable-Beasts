@@ -1,17 +1,14 @@
 package com.modderg.tameablebeasts.client;
 
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec.Builder;
 
 public class ModClientConfigs {
-    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SPEC;
+   public static final Builder BUILDER = new Builder();
+   public static final ForgeConfigSpec SPEC = BUILDER.build();
 
-    static {
-        BUILDER.push("Configs for Tameable Beasts");
-
-        // HERE DEFINE YOUR CONFIGS
-
-        BUILDER.pop();
-        SPEC = BUILDER.build();
-    }
+   static {
+      BUILDER.push("Configs for Tameable Beasts");
+      BUILDER.pop();
+   }
 }

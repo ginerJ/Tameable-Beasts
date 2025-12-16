@@ -10,44 +10,39 @@ import net.minecraftforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 
 class SpecialSlot extends SlotItemHandler {
+   TBAnimal animal;
+   public Item matchingItem;
+   public SoundEvent soundEvent;
 
-    TBAnimal animal;
-    public Item matchingItem;
-    public SoundEvent soundEvent;
+   public SpecialSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition, TBAnimal animal, SoundEvent soundEvent, Item matchingItem) {
+      super(itemHandler, index, xPosition, yPosition);
+      this.matchingItem = matchingItem;
+      this.animal = animal;
+      this.soundEvent = soundEvent;
+   }
 
-    public SpecialSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition, TBAnimal animal, SoundEvent soundEvent, Item matchingItem) {
-        super(itemHandler, index, xPosition, yPosition);
+   public void set(@NotNull ItemStack newStack) {
+      super.set(newStack);
+      if (this.getItem().is(this.matchingItem)) {
+         this.animal.playSound(this.soundEvent);
+      }
+   }
 
-        this.matchingItem = matchingItem;
-        this.animal = animal;
-        this.soundEvent = soundEvent;
-    }
+   public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
+      super.onTake(player, stack);
+      if (stack.is(this.matchingItem)) {
+         this.animal.playSound(this.soundEvent);
+      }
+   }
 
-    @Override
-    public void set(@NotNull ItemStack newStack) {
+   @NotNull
+   public ItemStack remove(int amount) {
+      ItemStack before = this.getItem().copy();
+      ItemStack result = super.remove(amount);
+      if (!before.isEmpty() && before.is(this.matchingItem) && this.getItem().isEmpty()) {
+         this.animal.playSound(this.soundEvent);
+      }
 
-        super.set(newStack);
-
-        if(this.getItem().is(matchingItem))
-            animal.playSound(soundEvent);
-    }
-
-    @Override
-    public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
-        super.onTake(player, stack);
-
-        if(stack.is(matchingItem))
-            animal.playSound(soundEvent);
-    }
-
-    @Override
-    public @NotNull ItemStack remove(int amount) {
-        ItemStack before = this.getItem().copy();
-        ItemStack result = super.remove(amount);
-
-        if (!before.isEmpty() && before.is(matchingItem) && this.getItem().isEmpty())
-            animal.playSound(soundEvent);
-
-        return result;
-    }
+      return result;
+   }
 }

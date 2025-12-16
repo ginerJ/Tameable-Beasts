@@ -15,7 +15,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = '6.0'
+version = '7.2'
 group = 'com.modderg.tameablebeasts'
 archivesBaseName = 'tameablebeasts'
 
@@ -82,9 +82,9 @@ minecraft {
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.12'
 
-    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.7')
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.8.2')
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
@@ -118,6 +118,7 @@ repositories {
 }
 
 jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes([
                 "Specification-Title"     : "Tameable Beasts",

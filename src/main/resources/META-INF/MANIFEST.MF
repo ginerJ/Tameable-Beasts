@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: Tameable Beasts
+Specification-Vendor: ModderG
+Specification-Version: 1
+Implementation-Title: Tameable-Beasts-private
+Implementation-Version: 6.0
+Implementation-Vendor: examplemodsareus
+Implementation-Timestamp: 2025-10-20T00:32:22-0300
+MixinConfigs: tameablebeasts.mixins.json
+

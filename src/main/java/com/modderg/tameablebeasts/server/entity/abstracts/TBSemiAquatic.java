@@ -11,33 +11,34 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 public interface TBSemiAquatic {
+   default boolean isAquatic() {
+      return ((Mob)this).getMoveControl() instanceof SmoothSwimmingMoveControl;
+   }
 
-    default boolean isAquatic(){
-        return ((Mob) this).getMoveControl() instanceof SmoothSwimmingMoveControl;
-    }
+   default void switchNavigation() {
+      if (((Mob)this).getMoveControl() instanceof SmoothSwimmingMoveControl) {
+         this.setMoveControl(new MoveControl((TBAnimal)this));
+         this.setPathNavigation(new GroundPathNavigation((Mob)this, this.level()));
+      } else {
+         this.setMoveControl(new SmoothSwimmingMoveControl((Mob)this, 85, 10, 0.02F, 0.1F, false));
+         this.setPathNavigation(new WaterBoundPathNavigation((Mob)this, this.level()));
+      }
 
-    default void switchNavigation(){
+      this.getFollowOwnerGoal().refreshNavigatorPath();
+   }
 
-        if(((Mob)this).getMoveControl() instanceof SmoothSwimmingMoveControl){
-            setMoveControl(new MoveControl((TBAnimal) this));
-            setPathNavigation(new GroundPathNavigation((Mob) this, this.level()));
-        } else {
-            setMoveControl(new SmoothSwimmingMoveControl((Mob)this, 85, 10, 0.02F, 0.1F, false));
-            setPathNavigation(new WaterBoundPathNavigation((Mob) this, this.level()));
-        }
+   default void initPathAndMoveControls() {
+      this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+      this.switchNavigation();
+   }
 
-        getFollowOwnerGoal().refreshNavigatorPath();
-    }
+   Level level();
 
-    default void initPathAndMoveControls(){
-        setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+   TBFollowOwnerGoal getFollowOwnerGoal();
 
-        switchNavigation();
-    }
+   void setMoveControl(MoveControl var1);
 
-    Level level();
-    TBFollowOwnerGoal getFollowOwnerGoal();
-    void setMoveControl(MoveControl control);
-    void setPathNavigation(PathNavigation control);
-    void setPathfindingMalus(BlockPathTypes p_21442_, float p_21443_);
+   void setPathNavigation(PathNavigation var1);
+
+   void setPathfindingMalus(BlockPathTypes var1, float var2);
 }

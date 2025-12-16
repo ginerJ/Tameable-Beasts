@@ -1,0 +1,28 @@
+{
+  "mappings": {
+    "com/modderg/tameablebeasts/mixin/BrushItemMixin": {
+      "calculateHitResult": "m_280200_(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/HitResult;",
+      "onUseTick": "Lnet/minecraft/world/item/BrushItem;m_5929_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;I)V"
+    },
+    "com/modderg/tameablebeasts/mixin/RabbitScaredScarecrowMixin": {
+      "registerGoals": "Lnet/minecraft/world/entity/animal/Rabbit;m_8099_()V"
+    },
+    "com/modderg/tameablebeasts/mixin/RidingJumpGuiMixin": {
+      "renderJumpMeter": "Lnet/minecraft/client/gui/Gui;m_280069_(Lnet/minecraft/world/entity/PlayerRideableJumping;Lnet/minecraft/client/gui/GuiGraphics;I)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/modderg/tameablebeasts/mixin/BrushItemMixin": {
+        "calculateHitResult": "m_280200_(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/HitResult;",
+        "onUseTick": "Lnet/minecraft/world/item/BrushItem;m_5929_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;I)V"
+      },
+      "com/modderg/tameablebeasts/mixin/RabbitScaredScarecrowMixin": {
+        "registerGoals": "Lnet/minecraft/world/entity/animal/Rabbit;m_8099_()V"
+      },
+      "com/modderg/tameablebeasts/mixin/RidingJumpGuiMixin": {
+        "renderJumpMeter": "Lnet/minecraft/client/gui/Gui;m_280069_(Lnet/minecraft/world/entity/PlayerRideableJumping;Lnet/minecraft/client/gui/GuiGraphics;I)V"
+      }
+    }
+  }
+}
