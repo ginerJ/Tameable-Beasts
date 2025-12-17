@@ -111,9 +111,16 @@ public class ArgentavisEntity extends FlyingRideableTBAnimal implements CustomJu
       MobSpawnType p_218244_,
       BlockPos blockpos,
       RandomSource p_218246_) {
-    return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, blockpos, p_218246_)
-        && TBMobConfigs.ARGENTAVIS.canSpawnConfig()
-        && blockpos.getY() >= (Integer) ModCommonConfigs.ARGENTAVIS_SPAWN_HEIGHT.get();
+    try {
+      return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, blockpos, p_218246_)
+          && TBMobConfigs.ARGENTAVIS.canSpawnConfig()
+          && blockpos.getY() >= (Integer) ModCommonConfigs.ARGENTAVIS_SPAWN_HEIGHT.get();
+    } catch (Exception e) {
+      // Config not ready during early chunk generation, use default spawn height
+      return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, blockpos, p_218246_)
+          && TBMobConfigs.ARGENTAVIS.canSpawnConfig()
+          && blockpos.getY() >= 150; // Default minimum spawn height
+    }
   }
 
   @Override

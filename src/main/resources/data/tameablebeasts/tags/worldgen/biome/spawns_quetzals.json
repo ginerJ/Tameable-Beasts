@@ -1,9 +1,9 @@
 {
   "values": [
+    "#minecraft:is_mountain",
+    "#forge:is_peak",
     "minecraft:jagged_peaks",
-
     "minecraft:stony_peaks",
-
     "minecraft:plains",
     "minecraft:forest"
   ]

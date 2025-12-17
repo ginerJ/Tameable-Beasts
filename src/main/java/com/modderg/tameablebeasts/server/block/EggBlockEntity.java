@@ -187,10 +187,20 @@ public class EggBlockEntity<T extends TBAnimal> extends BlockEntity implements G
         TBAnimal animal = (TBAnimal) ((EntityType) this.babyType.get()).create(level);
         animal.setPos(this.getBlockPos().getCenter());
         animal.setBaby(true);
-        animal.setTextureId(this.textureID);
 
         // Add entity to world FIRST
         level.addFreshEntity(animal);
+
+        // Call finalizeSpawn AFTER adding to world to determine variant based on biome
+        // This ensures babies adapt to the biome where they hatch
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+          animal.finalizeSpawn(
+              serverLevel,
+              serverLevel.getCurrentDifficultyAt(pos),
+              net.minecraft.world.entity.MobSpawnType.BREEDING,
+              null,
+              null);
+        }
 
         // Set owner AFTER adding to world
         if (!this.ownerUUID.isEmpty()) {

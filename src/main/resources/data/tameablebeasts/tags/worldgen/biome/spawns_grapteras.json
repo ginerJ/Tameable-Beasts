@@ -1,11 +1,10 @@
 {
   "values": [
+    "#forge:is_badlands",
     "minecraft:taiga",
-
     "minecraft:badlands",
     "minecraft:eroded_badlands",
     "minecraft:savanna_plateau",
-
     "minecraft:forest",
     "minecraft:old_growth_birch_forest"
   ]

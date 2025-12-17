@@ -104,9 +104,16 @@ public class GrapteranodonEntity extends FlyingRideableTBAnimal implements Custo
       MobSpawnType p_218244_,
       BlockPos pos,
       RandomSource p_218246_) {
-    return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, pos, p_218246_)
-        && TBMobConfigs.GRAPTERA.canSpawnConfig()
-        && pos.getY() > (Integer) ModCommonConfigs.GRAPTERA_SPAWN_HEIGHT.get();
+    try {
+      return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, pos, p_218246_)
+          && TBMobConfigs.GRAPTERA.canSpawnConfig()
+          && pos.getY() > (Integer) ModCommonConfigs.GRAPTERA_SPAWN_HEIGHT.get();
+    } catch (Exception e) {
+      // Config not ready during early chunk generation, use default spawn height
+      return checkAnimalSpawnRules(p_218242_, p_218243_, p_218244_, pos, p_218246_)
+          && TBMobConfigs.GRAPTERA.canSpawnConfig()
+          && pos.getY() > 150; // Default minimum spawn height
+    }
   }
 
   @Override

@@ -1,9 +1,9 @@
 {
   "values": [
+    "#minecraft:is_mountain",
+    "#forge:is_savanna",
     "minecraft:meadow",
-
     "minecraft:snowy_slopes",
-
     "minecraft:windswept_savanna",
     "minecraft:savanna_plateau",
     "minecraft:wooded_badlands"
