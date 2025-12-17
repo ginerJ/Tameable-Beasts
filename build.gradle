@@ -13,6 +13,7 @@ plugins {
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '6.0.+'
     id 'org.spongepowered.mixin' version '0.7.+'
+    id 'com.diffplug.spotless' version '6.25.0'
 }
 
 version = '7.2'
@@ -20,6 +21,12 @@ group = 'com.modderg.tameablebeasts'
 archivesBaseName = 'tameablebeasts'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+spotless {
+    java {
+        googleJavaFormat()
+    }
+}
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 minecraft {

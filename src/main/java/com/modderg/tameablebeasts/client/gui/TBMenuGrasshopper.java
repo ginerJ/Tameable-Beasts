@@ -10,18 +10,27 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Items;
 
 public class TBMenuGrasshopper extends TBMenu {
-   public TBMenuGrasshopper(int container_id, Inventory playerInventory, Entity tbAnimal) {
-      super((MenuType<?>)TBMenuRegistry.GRASSHOPPER_MENU_CONTAINER.get(), container_id, playerInventory, tbAnimal);
-   }
+  public TBMenuGrasshopper(int container_id, Inventory playerInventory, Entity tbAnimal) {
+    super(
+        (MenuType<?>) TBMenuRegistry.GRASSHOPPER_MENU_CONTAINER.get(),
+        container_id,
+        playerInventory,
+        tbAnimal);
+  }
 
-   public TBMenuGrasshopper(int container_id, Inventory playerInventory, FriendlyByteBuf extraData) {
-      this(container_id, playerInventory, Objects.requireNonNull(playerInventory.player.level().getEntity(extraData.readInt())));
-   }
+  public TBMenuGrasshopper(int container_id, Inventory playerInventory, FriendlyByteBuf extraData) {
+    this(
+        container_id,
+        playerInventory,
+        Objects.requireNonNull(playerInventory.player.level().getEntity(extraData.readInt())));
+  }
 
-   @Override
-   protected void setupSlots() {
-      this.addSpecialSlot(TBMenu.FIRST_SLOT_POS, TBMenu.SADDLE_SLOT_TEXTURE, SoundEvents.HORSE_SADDLE, Items.SADDLE);
-      this.addSpecialSlot(TBMenu.SECOND_SLOT_POS, TBMenu.CHEST_SLOT_TEXTURE, SoundEvents.CHEST_CLOSE, Items.CHEST);
-      this.setupChestSlots();
-   }
+  @Override
+  protected void setupSlots() {
+    this.addSpecialSlot(
+        TBMenu.FIRST_SLOT_POS, TBMenu.SADDLE_SLOT_TEXTURE, SoundEvents.HORSE_SADDLE, Items.SADDLE);
+    this.addSpecialSlot(
+        TBMenu.SECOND_SLOT_POS, TBMenu.CHEST_SLOT_TEXTURE, SoundEvents.CHEST_CLOSE, Items.CHEST);
+    this.setupChestSlots();
+  }
 }

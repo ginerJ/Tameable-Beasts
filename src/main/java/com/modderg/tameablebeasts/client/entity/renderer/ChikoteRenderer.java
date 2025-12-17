@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class ChikoteRenderer extends GeoEntityRenderer<ChikoteEntity> {
-   public ChikoteRenderer(Context renderManager) {
-      super(renderManager, new ChikoteModel());
-      this.shadowRadius = 0.7F;
-   }
+  public ChikoteRenderer(Context renderManager) {
+    super(renderManager, new ChikoteModel());
+    this.shadowRadius = 0.7F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       ChikoteEntity animatable,
       GeoBone bone,
@@ -30,12 +30,23 @@ public class ChikoteRenderer extends GeoEntityRenderer<ChikoteEntity> {
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         super.renderRecursively(
-            poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-         );
-      }
-   }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      super.renderRecursively(
+          poseStack,
+          animatable,
+          bone,
+          renderType,
+          bufferSource,
+          buffer,
+          isReRender,
+          partialTick,
+          packedLight,
+          packedOverlay,
+          red,
+          green,
+          blue,
+          alpha);
+    }
+  }
 }

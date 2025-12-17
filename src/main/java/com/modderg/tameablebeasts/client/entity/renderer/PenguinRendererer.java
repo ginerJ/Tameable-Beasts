@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class PenguinRendererer extends GeoEntityRenderer<PenguinEntity> {
-   public PenguinRendererer(Context renderManager) {
-      super(renderManager, new PenguinModel());
-      this.shadowRadius = 0.4F;
-   }
+  public PenguinRendererer(Context renderManager) {
+    super(renderManager, new PenguinModel());
+    this.shadowRadius = 0.4F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       PenguinEntity animatable,
       GeoBone bone,
@@ -30,31 +30,29 @@ public class PenguinRendererer extends GeoEntityRenderer<PenguinEntity> {
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.getHelmet() || !bone.getName().contains("helmet")) {
-         if (animatable.hasSword() >= 1 || !bone.getName().contains("sword")) {
-            if (animatable.hasSword() >= 2 || !bone.getName().contains("sword2")) {
-               if (animatable.hasSaddle() || !bone.getName().contains("armor")) {
-                  super.renderRecursively(
-                     poseStack,
-                     animatable,
-                     bone,
-                     renderType,
-                     bufferSource,
-                     buffer,
-                     isReRender,
-                     partialTick,
-                     packedLight,
-                     packedOverlay,
-                     red,
-                     green,
-                     blue,
-                     alpha
-                  );
-               }
-            }
-         }
+      float alpha) {
+    if (animatable.getHelmet() || !bone.getName().contains("helmet")) {
+      if (animatable.hasSword() >= 1 || !bone.getName().contains("sword")) {
+        if (animatable.hasSword() >= 2 || !bone.getName().contains("sword2")) {
+          if (animatable.hasSaddle() || !bone.getName().contains("armor")) {
+            super.renderRecursively(
+                poseStack,
+                animatable,
+                bone,
+                renderType,
+                bufferSource,
+                buffer,
+                isReRender,
+                partialTick,
+                packedLight,
+                packedOverlay,
+                red,
+                green,
+                blue,
+                alpha);
+          }
+        }
       }
-   }
+    }
+  }
 }

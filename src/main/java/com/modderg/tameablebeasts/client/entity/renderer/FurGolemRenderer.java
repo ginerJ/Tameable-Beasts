@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class FurGolemRenderer extends GeoEntityRenderer<FurGolemEntity> {
-   public FurGolemRenderer(Context renderManager) {
-      super(renderManager, new FurGolemModel());
-      this.shadowRadius = 0.6F;
-   }
+  public FurGolemRenderer(Context renderManager) {
+    super(renderManager, new FurGolemModel());
+    this.shadowRadius = 0.6F;
+  }
 }

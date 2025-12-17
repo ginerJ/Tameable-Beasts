@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class ScarecrowAllayRenderer extends GeoEntityRenderer<ScarecrowAllayEntity> {
-   public ScarecrowAllayRenderer(Context renderManager) {
-      super(renderManager, new ScarecrowAllayModel());
-      this.shadowRadius = 0.5F;
-   }
+  public ScarecrowAllayRenderer(Context renderManager) {
+    super(renderManager, new ScarecrowAllayModel());
+    this.shadowRadius = 0.5F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       ScarecrowAllayEntity animatable,
       GeoBone bone,
@@ -30,16 +30,27 @@ public class ScarecrowAllayRenderer extends GeoEntityRenderer<ScarecrowAllayEnti
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (bone.getName().contains("light")) {
-         packedLight = 15728880;
-      }
+      float alpha) {
+    if (bone.getName().contains("light")) {
+      packedLight = 15728880;
+    }
 
-      if (animatable.hasScythe() || !bone.getName().equals("light_hoe")) {
-         super.renderRecursively(
-            poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-         );
-      }
-   }
+    if (animatable.hasScythe() || !bone.getName().equals("light_hoe")) {
+      super.renderRecursively(
+          poseStack,
+          animatable,
+          bone,
+          renderType,
+          bufferSource,
+          buffer,
+          isReRender,
+          partialTick,
+          packedLight,
+          packedOverlay,
+          red,
+          green,
+          blue,
+          alpha);
+    }
+  }
 }

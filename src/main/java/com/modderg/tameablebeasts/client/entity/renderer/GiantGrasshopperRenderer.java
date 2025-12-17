@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class GiantGrasshopperRenderer extends GeoEntityRenderer<GrasshopperEntity> {
-   public GiantGrasshopperRenderer(Context renderManager) {
-      super(renderManager, new GrasshopperModel());
-      this.shadowRadius = 0.8F;
-   }
+  public GiantGrasshopperRenderer(Context renderManager) {
+    super(renderManager, new GrasshopperModel());
+    this.shadowRadius = 0.8F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       GrasshopperEntity animatable,
       GeoBone bone,
@@ -30,14 +30,25 @@ public class GiantGrasshopperRenderer extends GeoEntityRenderer<GrasshopperEntit
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         if (animatable.hasChest() || !bone.getName().equals("chest")) {
-            super.renderRecursively(
-               poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-            );
-         }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      if (animatable.hasChest() || !bone.getName().equals("chest")) {
+        super.renderRecursively(
+            poseStack,
+            animatable,
+            bone,
+            renderType,
+            bufferSource,
+            buffer,
+            isReRender,
+            partialTick,
+            packedLight,
+            packedOverlay,
+            red,
+            green,
+            blue,
+            alpha);
       }
-   }
+    }
+  }
 }

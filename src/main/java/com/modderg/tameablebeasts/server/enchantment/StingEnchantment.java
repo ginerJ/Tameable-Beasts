@@ -10,33 +10,37 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.Enchantment.Rarity;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.jetbrains.annotations.NotNull;
 
 public class StingEnchantment extends Enchantment {
-   public StingEnchantment(Rarity p_44676_, EnchantmentCategory p_44677_, EquipmentSlot... p_44678_) {
-      super(p_44676_, p_44677_, p_44678_);
-   }
+  public StingEnchantment(
+      Rarity p_44676_, EnchantmentCategory p_44677_, EquipmentSlot... p_44678_) {
+    super(p_44676_, p_44677_, p_44678_);
+  }
 
-   public void doPostAttack(@NotNull LivingEntity attacker, @NotNull Entity target, int level) {
-      if (target instanceof LivingEntity livingTarget && attacker instanceof Player player) {
-         livingTarget.addEffect(new MobEffectInstance(MobEffects.POISON, (int)((float)(80 * level) * player.getAttackStrengthScale(0.5F))));
-         livingTarget.playSound(SoundEvents.BEE_STING, 1.0F, 1.0F);
-      }
+  public void doPostAttack(@NotNull LivingEntity attacker, @NotNull Entity target, int level) {
+    if (target instanceof LivingEntity livingTarget && attacker instanceof Player player) {
+      livingTarget.addEffect(
+          new MobEffectInstance(
+              MobEffects.POISON,
+              (int) ((float) (80 * level) * player.getAttackStrengthScale(0.5F))));
+      livingTarget.playSound(SoundEvents.BEE_STING, 1.0F, 1.0F);
+    }
 
-      super.doPostAttack(attacker, target, level);
-   }
+    super.doPostAttack(attacker, target, level);
+  }
 
-   public boolean canApplyAtEnchantingTable(ItemStack item) {
-      return item.is(TBTagRegistry.Items.ENCHANTABLE_STING);
-   }
+  public boolean canApplyAtEnchantingTable(ItemStack item) {
+    return item.is(TBTagRegistry.Items.ENCHANTABLE_STING);
+  }
 
-   public boolean canEnchant(@NotNull ItemStack item) {
-      return item.is(TBTagRegistry.Items.ENCHANTABLE_STING);
-   }
+  public boolean canEnchant(@NotNull ItemStack item) {
+    return item.is(TBTagRegistry.Items.ENCHANTABLE_STING);
+  }
 
-   public int getMaxLevel() {
-      return 2;
-   }
+  public int getMaxLevel() {
+    return 2;
+  }
 }

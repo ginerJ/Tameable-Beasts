@@ -14,26 +14,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
-    @Inject(
-            method = "handleSetEntityPassengersPacket",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/Gui;setOverlayMessage(Lnet/minecraft/network/chat/Component;Z)V"
-            ),
-            cancellable = true
-    )
-    private void cancelMountOnboardMessage(ClientboundSetPassengersPacket packet, CallbackInfo ci) {
-        Player player = Minecraft.getInstance().player;
-        if (player != null && player.isPassenger()) {
-            Entity vehicle = player.getVehicle();
-            if (vehicle instanceof FlyingRideableTBAnimal flyingRideableTBAnimal) {
-                ci.cancel();
-                flyingRideableTBAnimal.messageRiding(player);
-            }
-            else if(vehicle instanceof RideableTBAnimal rideableTBAnimal) {
-                ci.cancel();
-                rideableTBAnimal.messageRiding(player);
-            }
-        }
+  @Inject(
+      method = "handleSetEntityPassengersPacket",
+      at =
+          @At(
+              value = "INVOKE",
+              target =
+                  "Lnet/minecraft/client/gui/Gui;setOverlayMessage(Lnet/minecraft/network/chat/Component;Z)V"),
+      cancellable = true)
+  private void cancelMountOnboardMessage(ClientboundSetPassengersPacket packet, CallbackInfo ci) {
+    Player player = Minecraft.getInstance().player;
+    if (player != null && player.isPassenger()) {
+      Entity vehicle = player.getVehicle();
+      if (vehicle instanceof FlyingRideableTBAnimal flyingRideableTBAnimal) {
+        ci.cancel();
+        flyingRideableTBAnimal.messageRiding(player);
+      } else if (vehicle instanceof RideableTBAnimal rideableTBAnimal) {
+        ci.cancel();
+        rideableTBAnimal.messageRiding(player);
+      }
     }
+  }
 }

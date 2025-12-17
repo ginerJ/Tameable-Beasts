@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class GrapteraRenderer extends GeoEntityRenderer<GrapteranodonEntity> {
-   public GrapteraRenderer(Context renderManager) {
-      super(renderManager, new GrapteraModel());
-      this.shadowRadius = 0.7F;
-   }
+  public GrapteraRenderer(Context renderManager) {
+    super(renderManager, new GrapteraModel());
+    this.shadowRadius = 0.7F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       GrapteranodonEntity animatable,
       GeoBone bone,
@@ -30,12 +30,23 @@ public class GrapteraRenderer extends GeoEntityRenderer<GrapteranodonEntity> {
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         super.renderRecursively(
-            poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-         );
-      }
-   }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      super.renderRecursively(
+          poseStack,
+          animatable,
+          bone,
+          renderType,
+          bufferSource,
+          buffer,
+          isReRender,
+          partialTick,
+          packedLight,
+          packedOverlay,
+          red,
+          green,
+          blue,
+          alpha);
+    }
+  }
 }

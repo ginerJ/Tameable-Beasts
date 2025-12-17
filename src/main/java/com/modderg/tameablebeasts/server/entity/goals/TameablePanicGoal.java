@@ -5,14 +5,14 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 
 public class TameablePanicGoal extends PanicGoal {
-   private TBAnimal entity;
+  private TBAnimal entity;
 
-   public TameablePanicGoal(PathfinderMob p_25691_, double p_25692_) {
-      super(p_25691_, p_25692_);
-      this.entity = (TBAnimal)p_25691_;
-   }
+  public TameablePanicGoal(PathfinderMob p_25691_, double p_25692_) {
+    super(p_25691_, p_25692_);
+    this.entity = (TBAnimal) p_25691_;
+  }
 
-   public boolean canUse() {
-      return !this.entity.isTame() && super.canUse();
-   }
+  public boolean canUse() {
+    return !this.entity.isTame() && super.canUse();
+  }
 }

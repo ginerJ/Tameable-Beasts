@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class QuetzalcoatlusRenderer extends GeoEntityRenderer<QuetzalcoatlusEntity> {
-   public QuetzalcoatlusRenderer(Context renderManager) {
-      super(renderManager, new QuetzalcoatlusModel());
-      this.shadowRadius = 0.7F;
-   }
+  public QuetzalcoatlusRenderer(Context renderManager) {
+    super(renderManager, new QuetzalcoatlusModel());
+    this.shadowRadius = 0.7F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       QuetzalcoatlusEntity animatable,
       GeoBone bone,
@@ -30,16 +30,27 @@ public class QuetzalcoatlusRenderer extends GeoEntityRenderer<QuetzalcoatlusEnti
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         if (animatable.hasStand() || !bone.getName().contains("stand")) {
-            if (animatable.hasChest() || !bone.getName().equals("chest")) {
-               super.renderRecursively(
-                  poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-               );
-            }
-         }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      if (animatable.hasStand() || !bone.getName().contains("stand")) {
+        if (animatable.hasChest() || !bone.getName().equals("chest")) {
+          super.renderRecursively(
+              poseStack,
+              animatable,
+              bone,
+              renderType,
+              bufferSource,
+              buffer,
+              isReRender,
+              partialTick,
+              packedLight,
+              packedOverlay,
+              red,
+              green,
+              blue,
+              alpha);
+        }
       }
-   }
+    }
+  }
 }

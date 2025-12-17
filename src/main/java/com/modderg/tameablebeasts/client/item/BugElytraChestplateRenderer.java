@@ -4,7 +4,7 @@ import com.modderg.tameablebeasts.server.item.BugElytraChestplateItem;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class BugElytraChestplateRenderer extends GeoArmorRenderer<BugElytraChestplateItem> {
-   public BugElytraChestplateRenderer() {
-      super(new BugElytraChestplateModel());
-   }
+  public BugElytraChestplateRenderer() {
+    super(new BugElytraChestplateModel());
+  }
 }

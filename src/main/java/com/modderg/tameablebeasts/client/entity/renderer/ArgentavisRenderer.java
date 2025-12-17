@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class ArgentavisRenderer extends GeoEntityRenderer<ArgentavisEntity> {
-   public ArgentavisRenderer(Context renderManager) {
-      super(renderManager, new ArgentavisModel());
-      this.shadowRadius = 0.7F;
-   }
+  public ArgentavisRenderer(Context renderManager) {
+    super(renderManager, new ArgentavisModel());
+    this.shadowRadius = 0.7F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       ArgentavisEntity animatable,
       GeoBone bone,
@@ -30,12 +30,23 @@ public class ArgentavisRenderer extends GeoEntityRenderer<ArgentavisEntity> {
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         super.renderRecursively(
-            poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-         );
-      }
-   }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      super.renderRecursively(
+          poseStack,
+          animatable,
+          bone,
+          renderType,
+          bufferSource,
+          buffer,
+          isReRender,
+          partialTick,
+          packedLight,
+          packedOverlay,
+          red,
+          green,
+          blue,
+          alpha);
+    }
+  }
 }

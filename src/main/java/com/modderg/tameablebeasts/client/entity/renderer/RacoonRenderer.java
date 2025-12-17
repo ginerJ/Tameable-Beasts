@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class RacoonRenderer extends GeoEntityRenderer<RacoonEntity> {
-   public RacoonRenderer(Context renderManager) {
-      super(renderManager, new RacoonModel());
-      this.shadowRadius = 0.4F;
-   }
+  public RacoonRenderer(Context renderManager) {
+    super(renderManager, new RacoonModel());
+    this.shadowRadius = 0.4F;
+  }
 }

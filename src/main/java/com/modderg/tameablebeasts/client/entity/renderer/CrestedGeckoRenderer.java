@@ -11,12 +11,12 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class CrestedGeckoRenderer extends GeoEntityRenderer<CrestedGeckoEntity> {
-   public CrestedGeckoRenderer(Context renderManager) {
-      super(renderManager, new CrestedGeckoModel());
-      this.shadowRadius = 0.6F;
-   }
+  public CrestedGeckoRenderer(Context renderManager) {
+    super(renderManager, new CrestedGeckoModel());
+    this.shadowRadius = 0.6F;
+  }
 
-   public void renderRecursively(
+  public void renderRecursively(
       PoseStack poseStack,
       CrestedGeckoEntity animatable,
       GeoBone bone,
@@ -30,12 +30,23 @@ public class CrestedGeckoRenderer extends GeoEntityRenderer<CrestedGeckoEntity> 
       float red,
       float green,
       float blue,
-      float alpha
-   ) {
-      if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
-         super.renderRecursively(
-            poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha
-         );
-      }
-   }
+      float alpha) {
+    if (animatable.hasSaddle() || !bone.getName().contains("saddle")) {
+      super.renderRecursively(
+          poseStack,
+          animatable,
+          bone,
+          renderType,
+          bufferSource,
+          buffer,
+          isReRender,
+          partialTick,
+          packedLight,
+          packedOverlay,
+          red,
+          green,
+          blue,
+          alpha);
+    }
+  }
 }

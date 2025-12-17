@@ -49,152 +49,164 @@ import software.bernie.geckolib.core.molang.MolangParser;
 
 @Mod("tameablebeasts")
 public class TameableBeasts {
-   public static final String MOD_ID = "tameablebeasts";
+  public static final String MOD_ID = "tameablebeasts";
 
-   public TameableBeasts(FMLJavaModLoadingContext context) {
-      IEventBus bus = context.getModEventBus();
-      bus.addListener(this::setup);
-      bus.addListener(this::setAttributes);
-      TBItemRegistry.TB_ITEMS.register(bus);
-      TBAdvancementUtils.TB_ADVANCEMENT_SPRITES.register(bus);
-      TBMenuRegistry.MENUS.register(bus);
-      TBEnchantmentRegistry.ENCHANTMENTS.register(bus);
-      bus.addListener(this::addCreativeTab);
-      TBCreativeTab.TAMEABLE_TABS.register(bus);
-      TBBlockRegistry.TB_BLOCKS.register(bus);
-      TBBlockEntityRegistry.register(bus);
-      TBPOITypesRegistry.POI_TYPES.register(bus);
-      GeckoLib.initialize();
-      TBEntityRegistry.ENTITY_TYPES.register(bus);
-      TBEntityRegistry.init();
-      TBSoundRegistry.SOUNDS.register(bus);
-      TameableParticles.PARTICLE_TYPES.register(bus);
-      this.registerConfigs();
-      MolangParser.INSTANCE.register(new LazyVariable("query.head_x", 0.0));
-      MolangParser.INSTANCE.register(new LazyVariable("query.head_y", 0.0));
-      MinecraftForge.EVENT_BUS.register(this);
-   }
+  public TameableBeasts(FMLJavaModLoadingContext context) {
+    IEventBus bus = context.getModEventBus();
+    bus.addListener(this::setup);
+    bus.addListener(this::setAttributes);
+    TBItemRegistry.TB_ITEMS.register(bus);
+    TBAdvancementUtils.TB_ADVANCEMENT_SPRITES.register(bus);
+    TBMenuRegistry.MENUS.register(bus);
+    TBEnchantmentRegistry.ENCHANTMENTS.register(bus);
+    bus.addListener(this::addCreativeTab);
+    TBCreativeTab.TAMEABLE_TABS.register(bus);
+    TBBlockRegistry.TB_BLOCKS.register(bus);
+    TBBlockEntityRegistry.register(bus);
+    TBPOITypesRegistry.POI_TYPES.register(bus);
+    GeckoLib.initialize();
+    TBEntityRegistry.ENTITY_TYPES.register(bus);
+    TBEntityRegistry.init();
+    TBSoundRegistry.SOUNDS.register(bus);
+    TameableParticles.PARTICLE_TYPES.register(bus);
+    this.registerConfigs();
+    MolangParser.INSTANCE.register(new LazyVariable("query.head_x", 0.0));
+    MolangParser.INSTANCE.register(new LazyVariable("query.head_y", 0.0));
+    MinecraftForge.EVENT_BUS.register(this);
+  }
 
-   @SuppressWarnings("removal")
-   private void registerConfigs() {
-      ModLoadingContext.get().registerConfig(Type.CLIENT, ModClientConfigs.SPEC, "tameable-beasts-client.toml");
-      ModLoadingContext.get().registerConfig(Type.COMMON, ModCommonConfigs.SPEC, "tameable-beasts-common.toml");
-   }
+  @SuppressWarnings("removal")
+  private void registerConfigs() {
+    ModLoadingContext.get()
+        .registerConfig(Type.CLIENT, ModClientConfigs.SPEC, "tameable-beasts-client.toml");
+    ModLoadingContext.get()
+        .registerConfig(Type.COMMON, ModCommonConfigs.SPEC, "tameable-beasts-common.toml");
+  }
 
-   private void setup(FMLCommonSetupEvent event) {
-      event.enqueueWork(TBPacketRegistry::register);
-      event.enqueueWork(
-         () -> {
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.RACOON.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING,
-               RacoonEntity::checkRacoonSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.PENGUIN.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               PenguinEntity::checkPenguinSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.CHIKOTE.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               ChikoteEntity::checkChikoteSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.SCARECROW_ALLAY.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               Animal::checkAnimalSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.FLYING_BEETLE.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               ShinyBeetleEntity::checkFlyingBeetleSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.BEETLE_DRONE.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               Animal::checkAnimalSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.QUETZALCOATLUS.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               QuetzalcoatlusEntity::checkQuetzalSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.GIANT_GRASSHOPPER.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               GrasshopperEntity::checkGrasshopperSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.GROUND_BEETLE.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               GroundBeetleEntity::checkGroundBeetleSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.GIANT_ROLY_POLY.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               RolyPolyEntity::checkRolyPolySpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.CRESTED_GECKO.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               CrestedGeckoEntity::checkCrestedGeckoSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.FUR_GOLEM.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               Animal::checkAnimalSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.ARGENTAVIS.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               ArgentavisEntity::checkArgentavisSpawnRules
-            );
-            SpawnPlacements.register(
-               (EntityType)TBEntityRegistry.GRAPTERANODON.get(),
-               net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
-               Types.MOTION_BLOCKING_NO_LEAVES,
-               GrapteranodonEntity::checkGrapteraSpawnRules
-            );
-         }
-      );
-   }
+  private void setup(FMLCommonSetupEvent event) {
+    event.enqueueWork(TBPacketRegistry::register);
+    event.enqueueWork(
+        () -> {
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.RACOON.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING,
+              RacoonEntity::checkRacoonSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.PENGUIN.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              PenguinEntity::checkPenguinSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.CHIKOTE.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              ChikoteEntity::checkChikoteSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.SCARECROW_ALLAY.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              Animal::checkAnimalSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.FLYING_BEETLE.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              ShinyBeetleEntity::checkFlyingBeetleSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.BEETLE_DRONE.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              Animal::checkAnimalSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.QUETZALCOATLUS.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              QuetzalcoatlusEntity::checkQuetzalSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.GIANT_GRASSHOPPER.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              GrasshopperEntity::checkGrasshopperSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.GROUND_BEETLE.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              GroundBeetleEntity::checkGroundBeetleSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.GIANT_ROLY_POLY.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              RolyPolyEntity::checkRolyPolySpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.CRESTED_GECKO.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              CrestedGeckoEntity::checkCrestedGeckoSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.FUR_GOLEM.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              Animal::checkAnimalSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.ARGENTAVIS.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              ArgentavisEntity::checkArgentavisSpawnRules);
+          SpawnPlacements.register(
+              (EntityType) TBEntityRegistry.GRAPTERANODON.get(),
+              net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+              Types.MOTION_BLOCKING_NO_LEAVES,
+              GrapteranodonEntity::checkGrapteraSpawnRules);
+        });
+  }
 
-   private void setAttributes(EntityAttributeCreationEvent event) {
-      event.put((EntityType)TBEntityRegistry.RACOON.get(), RacoonEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.PENGUIN.get(), PenguinEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.CHIKOTE.get(), ChikoteEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.SCARECROW_ALLAY.get(), ScarecrowAllayEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.FLYING_BEETLE.get(), ShinyBeetleEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.BEETLE_DRONE.get(), BeetleDrone.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.QUETZALCOATLUS.get(), QuetzalcoatlusEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.GIANT_GRASSHOPPER.get(), GrasshopperEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.GROUND_BEETLE.get(), GroundBeetleEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.GIANT_ROLY_POLY.get(), RolyPolyEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.FUR_GOLEM.get(), FurGolemEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.CRESTED_GECKO.get(), CrestedGeckoEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.ARGENTAVIS.get(), ArgentavisEntity.setCustomAttributes().build());
-      event.put((EntityType)TBEntityRegistry.GRAPTERANODON.get(), GrapteranodonEntity.setCustomAttributes().build());
-   }
+  private void setAttributes(EntityAttributeCreationEvent event) {
+    event.put(
+        (EntityType) TBEntityRegistry.RACOON.get(), RacoonEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.PENGUIN.get(), PenguinEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.CHIKOTE.get(), ChikoteEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.SCARECROW_ALLAY.get(),
+        ScarecrowAllayEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.FLYING_BEETLE.get(),
+        ShinyBeetleEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.BEETLE_DRONE.get(),
+        BeetleDrone.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.QUETZALCOATLUS.get(),
+        QuetzalcoatlusEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.GIANT_GRASSHOPPER.get(),
+        GrasshopperEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.GROUND_BEETLE.get(),
+        GroundBeetleEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.GIANT_ROLY_POLY.get(),
+        RolyPolyEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.FUR_GOLEM.get(),
+        FurGolemEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.CRESTED_GECKO.get(),
+        CrestedGeckoEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.ARGENTAVIS.get(),
+        ArgentavisEntity.setCustomAttributes().build());
+    event.put(
+        (EntityType) TBEntityRegistry.GRAPTERANODON.get(),
+        GrapteranodonEntity.setCustomAttributes().build());
+  }
 
-   private void addCreativeTab(BuildCreativeModeTabContentsEvent event) {
-      if (event.getTab() == TBCreativeTab.TAMEABLE_TAB.get()) {
-         for (RegistryObject<Item> registryItem : TBItemRegistry.TB_ITEMS.getEntries()) {
-            event.accept(registryItem);
-         }
+  private void addCreativeTab(BuildCreativeModeTabContentsEvent event) {
+    if (event.getTab() == TBCreativeTab.TAMEABLE_TAB.get()) {
+      for (RegistryObject<Item> registryItem : TBItemRegistry.TB_ITEMS.getEntries()) {
+        event.accept(registryItem);
       }
-   }
+    }
+  }
 }

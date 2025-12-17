@@ -4,7 +4,7 @@ import com.modderg.tameablebeasts.server.item.BugArmorHelmetItem;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class BugArmorHelmetRenderer extends GeoArmorRenderer<BugArmorHelmetItem> {
-   public BugArmorHelmetRenderer() {
-      super(new BugArmorHelmerModel());
-   }
+  public BugArmorHelmetRenderer() {
+    super(new BugArmorHelmerModel());
+  }
 }

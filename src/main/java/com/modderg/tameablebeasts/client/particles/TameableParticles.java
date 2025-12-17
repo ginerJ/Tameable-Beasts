@@ -8,10 +8,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public class TameableParticles {
-   public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, "tameablebeasts");
-   public static final RegistryObject<SimpleParticleType> SHINE_PARTICLES = PARTICLE_TYPES.register("shine_particles", () -> new SimpleParticleType(true));
+  public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+      DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, "tameablebeasts");
+  public static final RegistryObject<SimpleParticleType> SHINE_PARTICLES =
+      PARTICLE_TYPES.register("shine_particles", () -> new SimpleParticleType(true));
 
-   public static void register(IEventBus eventBus) {
-      PARTICLE_TYPES.register(eventBus);
-   }
+  public static void register(IEventBus eventBus) {
+    PARTICLE_TYPES.register(eventBus);
+  }
 }

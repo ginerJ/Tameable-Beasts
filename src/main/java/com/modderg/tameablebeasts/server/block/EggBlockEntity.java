@@ -26,218 +26,230 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar;
 
 public class EggBlockEntity<T extends TBAnimal> extends BlockEntity implements GeoBlockEntity {
-   private static final Logger LOGGER = LoggerFactory.getLogger(EggBlockEntity.class);
-   public int goBadTimer;
-   public int hatchTimer;
-   public int textureID = 0;
-   private String ownerUUID = "";
-   private String ownerName = "";
-   private RegistryObject<EntityType<T>> babyType;
-   private final String species;
-   private AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
+  private static final Logger LOGGER = LoggerFactory.getLogger(EggBlockEntity.class);
+  public int goBadTimer;
+  public int hatchTimer;
+  public int textureID = 0;
+  private String ownerUUID = "";
+  private String ownerName = "";
+  private RegistryObject<EntityType<T>> babyType;
+  private final String species;
+  private AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
 
-   private void initTimers() {
-      try {
-         this.goBadTimer = 20 * ModCommonConfigs.GO_BAD_TIMER.get();
-         this.hatchTimer = 20 * ModCommonConfigs.HATCH_TIMER.get();
-      } catch (Exception e) {
-         // If config is not ready, use default values
-         this.goBadTimer = 20 * 150; // Default 150 seconds
-         this.hatchTimer = 20 * 300; // Default 300 seconds
-      }
-   }
+  private void initTimers() {
+    try {
+      this.goBadTimer = 20 * ModCommonConfigs.GO_BAD_TIMER.get();
+      this.hatchTimer = 20 * ModCommonConfigs.HATCH_TIMER.get();
+    } catch (Exception e) {
+      // If config is not ready, use default values
+      this.goBadTimer = 20 * 150; // Default 150 seconds
+      this.hatchTimer = 20 * 300; // Default 300 seconds
+    }
+  }
 
-   public UUID getOwnerUUID() {
-      return this.ownerUUID.isEmpty() ? null : UUID.fromString(this.ownerUUID);
-   }
+  public UUID getOwnerUUID() {
+    return this.ownerUUID.isEmpty() ? null : UUID.fromString(this.ownerUUID);
+  }
 
-   public void setOwnerUUID(String value) {
-      this.ownerUUID = value;
-      this.setChanged();
-   }
+  public void setOwnerUUID(String value) {
+    this.ownerUUID = value;
+    this.setChanged();
+  }
 
-   public String getOwnerName() {
-      return this.ownerName;
-   }
+  public String getOwnerName() {
+    return this.ownerName;
+  }
 
-   public void setOwnerName(String value) {
-      this.ownerName = value;
-      this.setChanged();
-   }
+  public void setOwnerName(String value) {
+    this.ownerName = value;
+    this.setChanged();
+  }
 
-   public String getCleanSpecies() {
-      return this.getSpecies().replace("tameable_", "").replace("giant_", "");
-   }
+  public String getCleanSpecies() {
+    return this.getSpecies().replace("tameable_", "").replace("giant_", "");
+  }
 
-   public String getSpecies() {
-      return this.species;
-   }
+  public String getSpecies() {
+    return this.species;
+  }
 
-   public void setTextureId(int id) {
-      this.textureID = id;
-   }
+  public void setTextureId(int id) {
+    this.textureID = id;
+  }
 
-   public boolean isWarm() {
-      int blockLight = Objects.requireNonNull(this.getLevel()).getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(this.getBlockPos());
-      return blockLight > 11;
-   }
+  public boolean isWarm() {
+    int blockLight =
+        Objects.requireNonNull(this.getLevel())
+            .getLightEngine()
+            .getLayerListener(LightLayer.BLOCK)
+            .getLightValue(this.getBlockPos());
+    return blockLight > 11;
+  }
 
-   @SuppressWarnings("unchecked")
-   public EggBlockEntity(BlockPos p_155229_, BlockState block) {
-      super((BlockEntityType)TBBlockEntityRegistry.EGG_BLOCK_ENTITY.get(), p_155229_, block);
-      EggBlock<T> eggBlock = (EggBlock<T>)block.getBlock();
-      this.species = eggBlock.getSpecies();
-      this.babyType = eggBlock.getBabyType();
+  @SuppressWarnings("unchecked")
+  public EggBlockEntity(BlockPos p_155229_, BlockState block) {
+    super((BlockEntityType) TBBlockEntityRegistry.EGG_BLOCK_ENTITY.get(), p_155229_, block);
+    EggBlock<T> eggBlock = (EggBlock<T>) block.getBlock();
+    this.species = eggBlock.getSpecies();
+    this.babyType = eggBlock.getBabyType();
+    initTimers();
+  }
+
+  public EggBlockEntity(
+      BlockPos p_155229_,
+      BlockState p_155230_,
+      String species,
+      RegistryObject<EntityType<T>> babyType) {
+    super((BlockEntityType) TBBlockEntityRegistry.EGG_BLOCK_ENTITY.get(), p_155229_, p_155230_);
+    this.babyType = babyType;
+    this.species = species;
+    initTimers();
+  }
+
+  protected void saveAdditional(CompoundTag compound) {
+    super.saveAdditional(compound);
+    compound.putString("ownerUUID", this.ownerUUID);
+    compound.putString("ownerName", this.ownerName);
+    compound.putInt("hatchTimer", this.hatchTimer);
+    compound.putInt("goBadTimer", this.goBadTimer);
+    compound.putInt("textureID", this.textureID);
+  }
+
+  public void load(CompoundTag compound) {
+    super.load(compound);
+    this.textureID = compound.getInt("textureID");
+    this.hatchTimer = compound.getInt("hatchTimer");
+    this.goBadTimer = compound.getInt("goBadTimer");
+    this.ownerUUID = compound.getString("ownerUUID");
+    this.ownerName = compound.getString("ownerName");
+
+    // Initialize timers if they are not set (old eggs or first load)
+    if (this.hatchTimer == 0 || this.goBadTimer == 0) {
       initTimers();
-   }
+    }
 
-   public EggBlockEntity(BlockPos p_155229_, BlockState p_155230_, String species, RegistryObject<EntityType<T>> babyType) {
-      super((BlockEntityType)TBBlockEntityRegistry.EGG_BLOCK_ENTITY.get(), p_155229_, p_155230_);
-      this.babyType = babyType;
-      this.species = species;
-      initTimers();
-   }
+    // For old eggs: if we have UUID but no name, try to fetch the name
+    if (!this.ownerUUID.isEmpty() && this.ownerName.isEmpty()) {
+      // This will be resolved on the server side during the first tick
+      // We can't access the server here, so we'll handle it in tick()
+    }
+  }
 
-   protected void saveAdditional(CompoundTag compound) {
-      super.saveAdditional(compound);
-      compound.putString("ownerUUID", this.ownerUUID);
-      compound.putString("ownerName", this.ownerName);
-      compound.putInt("hatchTimer", this.hatchTimer);
-      compound.putInt("goBadTimer", this.goBadTimer);
-      compound.putInt("textureID", this.textureID);
-   }
+  public CompoundTag getUpdateTag() {
+    CompoundTag tag = this.saveWithoutMetadata();
+    tag.putInt("hatchTimer", this.hatchTimer);
+    tag.putInt("goBadTimer", this.goBadTimer);
+    tag.putInt("textureID", this.textureID);
+    tag.putString("ownerUUID", this.ownerUUID);
+    tag.putString("ownerName", this.ownerName);
+    return tag;
+  }
 
-   public void load(CompoundTag compound) {
-      super.load(compound);
-      this.textureID = compound.getInt("textureID");
-      this.hatchTimer = compound.getInt("hatchTimer");
-      this.goBadTimer = compound.getInt("goBadTimer");
-      this.ownerUUID = compound.getString("ownerUUID");
-      this.ownerName = compound.getString("ownerName");
+  public void handleUpdateTag(CompoundTag tag) {
+    this.load(tag);
+    this.hatchTimer = tag.getInt("hatchTimer");
+    this.goBadTimer = tag.getInt("goBadTimer");
+    this.textureID = tag.getInt("textureID");
+    this.ownerUUID = tag.getString("ownerUUID");
+    this.ownerName = tag.getString("ownerName");
+  }
 
-      // Initialize timers if they are not set (old eggs or first load)
-      if (this.hatchTimer == 0 || this.goBadTimer == 0) {
-         initTimers();
-      }
-
-      // For old eggs: if we have UUID but no name, try to fetch the name
+  public void tick(Level level, BlockPos pos, BlockState state) {
+    if (!level.isClientSide) {
+      // For old eggs: if we have UUID but no name, fetch and save it
       if (!this.ownerUUID.isEmpty() && this.ownerName.isEmpty()) {
-         // This will be resolved on the server side during the first tick
-         // We can't access the server here, so we'll handle it in tick()
-      }
-   }
+        try {
+          UUID uuid = UUID.fromString(this.ownerUUID);
+          Player player = level.getPlayerByUUID(uuid);
 
-   public CompoundTag getUpdateTag() {
-      CompoundTag tag = this.saveWithoutMetadata();
-      tag.putInt("hatchTimer", this.hatchTimer);
-      tag.putInt("goBadTimer", this.goBadTimer);
-      tag.putInt("textureID", this.textureID);
-      tag.putString("ownerUUID", this.ownerUUID);
-      tag.putString("ownerName", this.ownerName);
-      return tag;
-   }
-
-   public void handleUpdateTag(CompoundTag tag) {
-      this.load(tag);
-      this.hatchTimer = tag.getInt("hatchTimer");
-      this.goBadTimer = tag.getInt("goBadTimer");
-      this.textureID = tag.getInt("textureID");
-      this.ownerUUID = tag.getString("ownerUUID");
-      this.ownerName = tag.getString("ownerName");
-   }
-
-   public void tick(Level level, BlockPos pos, BlockState state) {
-      if (!level.isClientSide) {
-         // For old eggs: if we have UUID but no name, fetch and save it
-         if (!this.ownerUUID.isEmpty() && this.ownerName.isEmpty()) {
-            try {
-               UUID uuid = UUID.fromString(this.ownerUUID);
-               Player player = level.getPlayerByUUID(uuid);
-
-               if (player != null) {
-                  this.ownerName = player.getName().getString();
-                  this.setChanged();
-                  level.sendBlockUpdated(pos, state, state, 3);
-               } else {
-                  var gameProfile = level.getServer().getProfileCache().get(uuid);
-                  if (gameProfile.isPresent()) {
-                     this.ownerName = gameProfile.get().getName();
-                     this.setChanged();
-                     level.sendBlockUpdated(pos, state, state, 3);
-                  }
-               }
-            } catch (IllegalArgumentException e) {
-               // Invalid UUID, ignore
+          if (player != null) {
+            this.ownerName = player.getName().getString();
+            this.setChanged();
+            level.sendBlockUpdated(pos, state, state, 3);
+          } else {
+            var gameProfile = level.getServer().getProfileCache().get(uuid);
+            if (gameProfile.isPresent()) {
+              this.ownerName = gameProfile.get().getName();
+              this.setChanged();
+              level.sendBlockUpdated(pos, state, state, 3);
             }
-         }
+          }
+        } catch (IllegalArgumentException e) {
+          // Invalid UUID, ignore
+        }
+      }
 
-         if (this.goBadTimer-- >= 0 && this.isWarm()) {
-            this.goBadTimer = 3000;
-         }
+      if (this.goBadTimer-- >= 0 && this.isWarm()) {
+        this.goBadTimer = 3000;
+      }
 
-         if (this.hatchTimer-- <= 0 && this.babyType != null) {
-            TBAnimal animal = (TBAnimal)((EntityType)this.babyType.get()).create(level);
-            animal.setPos(this.getBlockPos().getCenter());
-            animal.setBaby(true);
-            animal.setTextureId(this.textureID);
+      if (this.hatchTimer-- <= 0 && this.babyType != null) {
+        TBAnimal animal = (TBAnimal) ((EntityType) this.babyType.get()).create(level);
+        animal.setPos(this.getBlockPos().getCenter());
+        animal.setBaby(true);
+        animal.setTextureId(this.textureID);
 
-            // Add entity to world FIRST
-            level.addFreshEntity(animal);
+        // Add entity to world FIRST
+        level.addFreshEntity(animal);
 
-            // Set owner AFTER adding to world
-            if (!this.ownerUUID.isEmpty()) {
-               try {
-                  UUID ownerUuid = UUID.fromString(this.ownerUUID);
-                  Player owner = level.getPlayerByUUID(ownerUuid);
+        // Set owner AFTER adding to world
+        if (!this.ownerUUID.isEmpty()) {
+          try {
+            UUID ownerUuid = UUID.fromString(this.ownerUUID);
+            Player owner = level.getPlayerByUUID(ownerUuid);
 
-                  if (owner != null) {
-                     animal.tame(owner);
-                  } else {
-                     animal.setTame(true);
-                     animal.setOwnerUUID(ownerUuid);
-                  }
-
-                  // Force entity data sync to all tracking players
-                  if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-                     serverLevel.getChunkSource().broadcastAndSend(animal, new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(animal.getId(), animal.getEntityData().getNonDefaultValues()));
-                  }
-               } catch (IllegalArgumentException e) {
-                  // Invalid UUID, spawn as wild animal
-               }
+            if (owner != null) {
+              animal.tame(owner);
+            } else {
+              animal.setTame(true);
+              animal.setOwnerUUID(ownerUuid);
             }
 
-            // Update attributes after setting ownership
-            animal.updateAttributes();
-            animal.playSound(SoundEvents.TURTLE_EGG_HATCH);
+            // Force entity data sync to all tracking players
+            if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+              serverLevel
+                  .getChunkSource()
+                  .broadcastAndSend(
+                      animal,
+                      new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(
+                          animal.getId(), animal.getEntityData().getNonDefaultValues()));
+            }
+          } catch (IllegalArgumentException e) {
+            // Invalid UUID, spawn as wild animal
+          }
+        }
 
-            LOGGER.info("[EggBlock] Successfully hatched {} at {}", this.species, pos);
+        // Update attributes after setting ownership
+        animal.updateAttributes();
+        animal.playSound(SoundEvents.TURTLE_EGG_HATCH);
 
-            level.destroyBlock(this.getBlockPos(), false);
-            this.setRemoved();
-         }
+        LOGGER.info("[EggBlock] Successfully hatched {} at {}", this.species, pos);
 
-         this.setChanged();
-         level.sendBlockUpdated(pos, state, state, 3);
+        level.destroyBlock(this.getBlockPos(), false);
+        this.setRemoved();
       }
-   }
 
-   public ClientboundBlockEntityDataPacket getUpdatePacket() {
-      return ClientboundBlockEntityDataPacket.create(this);
-   }
+      this.setChanged();
+      level.sendBlockUpdated(pos, state, state, 3);
+    }
+  }
 
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
-      CompoundTag tag = packet.getTag();
-      if (tag != null) {
-         this.handleUpdateTag(tag);
-         BlockState state = this.level.getBlockState(this.worldPosition);
-         this.level.sendBlockUpdated(this.worldPosition, state, state, 3);
-      }
-   }
+  public ClientboundBlockEntityDataPacket getUpdatePacket() {
+    return ClientboundBlockEntityDataPacket.create(this);
+  }
 
-   public void registerControllers(ControllerRegistrar controllerRegistrar) {
-   }
+  public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+    CompoundTag tag = packet.getTag();
+    if (tag != null) {
+      this.handleUpdateTag(tag);
+      BlockState state = this.level.getBlockState(this.worldPosition);
+      this.level.sendBlockUpdated(this.worldPosition, state, state, 3);
+    }
+  }
 
-   public AnimatableInstanceCache getAnimatableInstanceCache() {
-      return this.factory;
-   }
+  public void registerControllers(ControllerRegistrar controllerRegistrar) {}
+
+  public AnimatableInstanceCache getAnimatableInstanceCache() {
+    return this.factory;
+  }
 }

@@ -13,18 +13,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin({Gui.class})
 public abstract class RidingJumpGuiMixin {
-   @Unique
-   private static final ResourceLocation GUI_ICONS_LOCATION = ResourceLocation.withDefaultNamespace("textures/gui/icons.png");
+  @Unique
+  private static final ResourceLocation GUI_ICONS_LOCATION =
+      ResourceLocation.withDefaultNamespace("textures/gui/icons.png");
 
-   @Inject(
+  @Inject(
       method = {"renderJumpMeter"},
       at = {@At("HEAD")},
-      cancellable = true
-   )
-   private void renderJumpMeterFlying(PlayerRideableJumping p_282774_, GuiGraphics guiGraphics, int p_283351_, CallbackInfo ci) {
-      if (p_282774_ instanceof CustomJumpMeter animal) {
-         animal.renderJumpMeter(guiGraphics);
-         ci.cancel();
-      }
-   }
+      cancellable = true)
+  private void renderJumpMeterFlying(
+      PlayerRideableJumping p_282774_, GuiGraphics guiGraphics, int p_283351_, CallbackInfo ci) {
+    if (p_282774_ instanceof CustomJumpMeter animal) {
+      animal.renderJumpMeter(guiGraphics);
+      ci.cancel();
+    }
+  }
 }
