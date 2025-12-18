@@ -1,6 +1,25 @@
 {
+  "replace": false,
   "values": [
-    "#forge:is_badlands",
+    "#minecraft:is_badlands",
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    {
+      "id": "#forge:is_badlands",
+      "required": false
+    },
+    {
+      "id": "#c:is_badlands",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:tundra",
+      "required": false
+    },
     "minecraft:taiga",
     "minecraft:badlands",
     "minecraft:eroded_badlands",
