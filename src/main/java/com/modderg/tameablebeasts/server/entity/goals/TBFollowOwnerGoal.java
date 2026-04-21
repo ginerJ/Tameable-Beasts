@@ -61,11 +61,6 @@ public class TBFollowOwnerGoal extends Goal {
 
         this.owner = livingentity;
 
-        if (this.mob.distanceToSqr(livingentity) >= 800D){
-            this.owner = livingentity;
-            this.teleportToOwner();
-        }
-
         return mob.getTarget()==null;
     }
 
@@ -79,7 +74,7 @@ public class TBFollowOwnerGoal extends Goal {
     }
 
     private boolean unableToMove() {
-        return this.mob.isOrderedToSit() || this.mob.isPassenger() || this.mob.isLeashed();
+        return this.mob.isOrderedToSit() || this.mob.isInSittingPose() || this.mob.isPassenger() || this.mob.isLeashed();
     }
 
     public void start() {

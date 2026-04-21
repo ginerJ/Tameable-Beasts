@@ -146,7 +146,7 @@ public class TBAnimal extends TamableAnimal implements GeoEntity, HasCustomInven
             this.setWandering(compound.getBoolean("WANDERING"));
 
         if (compound.contains("GOALS_WANT_RUNNING"))
-            this.setWandering(compound.getBoolean("GOALS_WANT_RUNNING"));
+            this.setRunning(compound.getBoolean("GOALS_WANT_RUNNING"));
 
         if (compound.contains("HAPPINESS"))
             this.setHappiness(compound.getInt("HAPPINESS"));
