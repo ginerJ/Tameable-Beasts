@@ -478,7 +478,7 @@ public class TBAnimal extends TamableAnimal implements GeoEntity, HasCustomInven
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(@NotNull ServerLevel p_146743_, @NotNull AgeableMob parent) {
-        if(this.isTame()) return null;
+        if(breedDropsEgg()) return null;
 
         TBAnimal animal = (TBAnimal) this.getType().create(this.level());
         animal.setTextureId(this.genChildTextId(parent));
