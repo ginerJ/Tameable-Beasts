@@ -291,5 +291,71 @@
   "advancements.tameablebeasts.beetle_armor.description" : "Upgrade and your Diamond Armor set to a full set of Beetle Gem Armor.",
 
   "enchantment.tameablebeasts.swarm.desc" : "Summons Beetle Drones in your aid either when defending or attacking depending on the type of item enchanted.",
-  "enchantment.tameablebeasts.sting.desc" : "Provides poisonous properties to the blade of the weapon."
+  "enchantment.tameablebeasts.sting.desc" : "Provides poisonous properties to the blade of the weapon.",
+
+  "subtitles.tameablebeasts.racoon.ambient" : "Racoon chitters",
+  "subtitles.tameablebeasts.racoon.happy" : "Racoon purrs",
+  "subtitles.tameablebeasts.racoon.interact" : "Racoon trills",
+  "subtitles.tameablebeasts.racoon.hurt" : "Racoon hurts",
+  "subtitles.tameablebeasts.racoon.death" : "Racoon dies",
+
+  "subtitles.tameablebeasts.penguin.ambient" : "Penguin calls",
+  "subtitles.tameablebeasts.penguin.happy" : "Penguin chirps happily",
+  "subtitles.tameablebeasts.penguin.interact" : "Penguin chirps",
+  "subtitles.tameablebeasts.penguin.hurt" : "Penguin hurts",
+  "subtitles.tameablebeasts.penguin.death" : "Penguin dies",
+
+  "subtitles.tameablebeasts.chikote.ambient" : "Chikote babbles",
+  "subtitles.tameablebeasts.chikote.happy" : "Chikote chirps happily",
+  "subtitles.tameablebeasts.chikote.interact" : "Chikote chirps",
+  "subtitles.tameablebeasts.chikote.hurt" : "Chikote hurts",
+  "subtitles.tameablebeasts.chikote.death" : "Chikote dies",
+
+  "subtitles.tameablebeasts.quetzal.ambient" : "Quetzalcoatlus screeches",
+  "subtitles.tameablebeasts.quetzal.fly" : "Quetzalcoatlus flaps",
+  "subtitles.tameablebeasts.quetzal.interact" : "Quetzalcoatlus calls",
+  "subtitles.tameablebeasts.quetzal.hurt" : "Quetzalcoatlus hurts",
+  "subtitles.tameablebeasts.quetzal.death" : "Quetzalcoatlus dies",
+
+  "subtitles.tameablebeasts.graptera.ambient" : "Grapteranodon screeches",
+  "subtitles.tameablebeasts.graptera.fly" : "Grapteranodon flaps",
+  "subtitles.tameablebeasts.graptera.interact" : "Grapteranodon calls",
+  "subtitles.tameablebeasts.graptera.hurt" : "Grapteranodon hurts",
+  "subtitles.tameablebeasts.graptera.death" : "Grapteranodon dies",
+
+  "subtitles.tameablebeasts.scarecrow.ambient" : "Scarecrow Allay hums",
+  "subtitles.tameablebeasts.scarecrow.fly" : "Scarecrow Allay flutters",
+  "subtitles.tameablebeasts.scarecrow.interact" : "Scarecrow Allay chimes",
+  "subtitles.tameablebeasts.scarecrow.hurt" : "Scarecrow Allay hurts",
+  "subtitles.tameablebeasts.scarecrow.death" : "Scarecrow Allay dies",
+
+  "subtitles.tameablebeasts.beetle.ambient" : "Shiny Beetle clicks",
+  "subtitles.tameablebeasts.beetle.fly" : "Shiny Beetle buzzes",
+  "subtitles.tameablebeasts.beetle.interact" : "Shiny Beetle chitters",
+  "subtitles.tameablebeasts.beetle.hurt" : "Shiny Beetle hurts",
+  "subtitles.tameablebeasts.beetle.death" : "Shiny Beetle dies",
+
+  "subtitles.tameablebeasts.roly_poly.ambient" : "Roly Poly rustles",
+  "subtitles.tameablebeasts.roly_poly.roll" : "Roly Poly rolls",
+  "subtitles.tameablebeasts.roly_poly.interact" : "Roly Poly chirps",
+  "subtitles.tameablebeasts.roly_poly.hurt" : "Roly Poly hurts",
+  "subtitles.tameablebeasts.roly_poly.death" : "Roly Poly dies",
+
+  "subtitles.tameablebeasts.grasshopper.ambient" : "Grasshopper stridulates",
+  "subtitles.tameablebeasts.grasshopper.jump" : "Grasshopper jumps",
+  "subtitles.tameablebeasts.grasshopper.interact" : "Grasshopper chirps",
+  "subtitles.tameablebeasts.grasshopper.hurt" : "Grasshopper hurts",
+  "subtitles.tameablebeasts.grasshopper.death" : "Grasshopper dies",
+
+  "subtitles.tameablebeasts.argentavis.ambient" : "Argentavis screeches",
+  "subtitles.tameablebeasts.argentavis.interact" : "Argentavis calls",
+  "subtitles.tameablebeasts.argentavis.hurt" : "Argentavis hurts",
+  "subtitles.tameablebeasts.argentavis.death" : "Argentavis dies",
+
+  "subtitles.tameablebeasts.crested_gecko.ambient" : "Crested Gecko chirps",
+  "subtitles.tameablebeasts.crested_gecko.interact" : "Crested Gecko chirps",
+  "subtitles.tameablebeasts.crested_gecko.hurt" : "Crested Gecko hurts",
+  "subtitles.tameablebeasts.crested_gecko.death" : "Crested Gecko dies",
+
+  "subtitles.tameablebeasts.wing_glide" : "Wings glide"
 }

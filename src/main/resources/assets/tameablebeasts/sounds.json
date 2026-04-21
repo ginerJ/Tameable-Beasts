@@ -1,22 +1,26 @@
 {
   "entity.tameable_racoon.racoon_happy": {
+    "subtitle": "subtitles.tameablebeasts.racoon.happy",
     "sounds": [
       "tameablebeasts:racoon_happy"
     ]
   },
 
   "entity.tameable_racoon.racoon_ambient": {
+    "subtitle": "subtitles.tameablebeasts.racoon.ambient",
     "sounds": [
       "tameablebeasts:racoon_ambient",
       "tameablebeasts:racoon_ambient_2"
     ]
   },
   "entity.tameable_racoon.racoon_interact": {
+    "subtitle": "subtitles.tameablebeasts.racoon.interact",
     "sounds": [
       "tameablebeasts:racoon_interact"
     ]
   },
   "entity.tameable_racoon.racoon_death": {
+    "subtitle": "subtitles.tameablebeasts.racoon.death",
     "sounds": [
       "tameablebeasts:racoon_death"
     ]
@@ -27,11 +31,13 @@
     ]
   },
   "entity.tameable_racoon.racoon_hurt": {
+    "subtitle": "subtitles.tameablebeasts.racoon.hurt",
     "sounds": [
       "tameablebeasts:racoon_hurt"
     ]
   },
   "entity.tameablebeasts.wing_glide": {
+    "subtitle": "subtitles.tameablebeasts.wing_glide",
     "sounds": [
       "tameablebeasts:wing_glide"
     ]
@@ -40,21 +46,25 @@
 
 
   "entity.tameable_penguin.penguin_happy": {
+  "subtitle": "subtitles.tameablebeasts.penguin.happy",
   "sounds": [
     "tameablebeasts:penguin_happy"
   ]
 },
   "entity.tameable_penguin.penguin_ambient": {
+    "subtitle": "subtitles.tameablebeasts.penguin.ambient",
     "sounds": [
       "tameablebeasts:penguin_ambient"
     ]
   },
   "entity.tameable_penguin.penguin_interact": {
+    "subtitle": "subtitles.tameablebeasts.penguin.interact",
     "sounds": [
       "tameablebeasts:penguin_interact"
     ]
   },
   "entity.tameable_penguin.penguin_death": {
+    "subtitle": "subtitles.tameablebeasts.penguin.death",
     "sounds": [
       "tameablebeasts:penguin_death"
     ]
@@ -65,6 +75,7 @@
     ]
   },
   "entity.tameable_penguin.penguin_hurt": {
+    "subtitle": "subtitles.tameablebeasts.penguin.hurt",
     "sounds": [
       "tameablebeasts:penguin_hurt"
     ]
@@ -73,11 +84,13 @@
 
 
   "entity.tameable_chikote.chikote_happy": {
+    "subtitle": "subtitles.tameablebeasts.chikote.happy",
     "sounds": [
       "tameablebeasts:chikote_happy"
     ]
   },
   "entity.tameable_chikote.chikote_ambient": {
+    "subtitle": "subtitles.tameablebeasts.chikote.ambient",
     "sounds": [
       "tameablebeasts:chikote_ambient_1",
       "tameablebeasts:chikote_ambient_2",
@@ -85,11 +98,13 @@
     ]
   },
   "entity.tameable_chikote.chikote_interact": {
+    "subtitle": "subtitles.tameablebeasts.chikote.interact",
     "sounds": [
       "tameablebeasts:chikote_interact"
     ]
   },
   "entity.tameable_chikote.chikote_death": {
+    "subtitle": "subtitles.tameablebeasts.chikote.death",
     "sounds": [
       "tameablebeasts:chikote_death"
     ]
@@ -100,6 +115,7 @@
     ]
   },
   "entity.tameable_chikote.chikote_hurt": {
+    "subtitle": "subtitles.tameablebeasts.chikote.hurt",
     "sounds": [
       "tameablebeasts:chikote_hurt"
     ]
@@ -108,21 +124,25 @@
 
 
   "entity.quetzalcoatlus.quetzal_fly": {
+    "subtitle": "subtitles.tameablebeasts.quetzal.fly",
     "sounds": [
       "tameablebeasts:quetzal_fly"
     ]
   },
   "entity.quetzalcoatlus.quetzal_ambient": {
+    "subtitle": "subtitles.tameablebeasts.quetzal.ambient",
     "sounds": [
       "tameablebeasts:quetzal_ambient"
     ]
   },
   "entity.quetzalcoatlus.quetzal_interact": {
+    "subtitle": "subtitles.tameablebeasts.quetzal.interact",
     "sounds": [
       "tameablebeasts:quetzal_interact"
     ]
   },
   "entity.quetzalcoatlus.quetzal_death": {
+    "subtitle": "subtitles.tameablebeasts.quetzal.death",
     "sounds": [
       "tameablebeasts:quetzal_death"
     ]
@@ -133,6 +153,7 @@
     ]
   },
   "entity.quetzalcoatlus.quetzal_hurt": {
+    "subtitle": "subtitles.tameablebeasts.quetzal.hurt",
     "sounds": [
       "tameablebeasts:quetzal_hurt"
     ]
@@ -141,26 +162,31 @@
 
 
   "entity.graptera.graptera_fly": {
+    "subtitle": "subtitles.tameablebeasts.graptera.fly",
     "sounds": [
       "tameablebeasts:graptera_fly"
     ]
   },
   "entity.graptera.graptera_ambient": {
+    "subtitle": "subtitles.tameablebeasts.graptera.ambient",
     "sounds": [
       "tameablebeasts:graptera_ambient"
     ]
   },
   "entity.graptera.graptera_interact": {
+    "subtitle": "subtitles.tameablebeasts.graptera.interact",
     "sounds": [
       "tameablebeasts:graptera_interact"
     ]
   },
   "entity.graptera.graptera_death": {
+    "subtitle": "subtitles.tameablebeasts.graptera.death",
     "sounds": [
       "tameablebeasts:graptera_death"
     ]
   },
   "entity.graptera.graptera_hurt": {
+    "subtitle": "subtitles.tameablebeasts.graptera.hurt",
     "sounds": [
       "tameablebeasts:graptera_hurt"
     ]
@@ -169,26 +195,31 @@
 
 
   "entity.scarecrow_allay.scarecrow_fly": {
+    "subtitle": "subtitles.tameablebeasts.scarecrow.fly",
     "sounds": [
       "tameablebeasts:scarecrow_fly"
     ]
   },
   "entity.scarecrow_allay.scarecrow_ambient": {
+    "subtitle": "subtitles.tameablebeasts.scarecrow.ambient",
     "sounds": [
       "tameablebeasts:scarecrow_ambient"
     ]
   },
   "entity.scarecrow_allay.scarecrow_interact": {
+    "subtitle": "subtitles.tameablebeasts.scarecrow.interact",
     "sounds": [
       "tameablebeasts:scarecrow_interact"
     ]
   },
   "entity.scarecrow_allay.scarecrow_death": {
+    "subtitle": "subtitles.tameablebeasts.scarecrow.death",
     "sounds": [
       "tameablebeasts:scarecrow_death"
     ]
   },
   "entity.scarecrow_allay.scarecrow_hurt": {
+    "subtitle": "subtitles.tameablebeasts.scarecrow.hurt",
     "sounds": [
       "tameablebeasts:scarecrow_hurt"
     ]
@@ -197,21 +228,25 @@
 
 
   "entity.tameable_beetle.beetle_fly": {
+    "subtitle": "subtitles.tameablebeasts.beetle.fly",
     "sounds": [
       "tameablebeasts:beetle_fly"
     ]
   },
   "entity.tameable_beetle.beetle_ambient": {
+    "subtitle": "subtitles.tameablebeasts.beetle.ambient",
     "sounds": [
       "tameablebeasts:beetle_ambient"
     ]
   },
   "entity.tameable_beetle.beetle_interact": {
+    "subtitle": "subtitles.tameablebeasts.beetle.interact",
     "sounds": [
       "tameablebeasts:beetle_interact"
     ]
   },
   "entity.tameable_beetle.beetle_death": {
+    "subtitle": "subtitles.tameablebeasts.beetle.death",
     "sounds": [
       "tameablebeasts:beetle_death"
     ]
@@ -222,6 +257,7 @@
     ]
   },
   "entity.tameable_beetle.beetle_hurt": {
+    "subtitle": "subtitles.tameablebeasts.beetle.hurt",
     "sounds": [
       "tameablebeasts:beetle_hurt"
     ]
@@ -230,21 +266,25 @@
 
 
   "entity.roly_poly.roly_poly_roll": {
+    "subtitle": "subtitles.tameablebeasts.roly_poly.roll",
     "sounds": [
       "tameablebeasts:roly_poly_roll"
     ]
   },
   "entity.roly_poly.roly_poly_ambient": {
+    "subtitle": "subtitles.tameablebeasts.roly_poly.ambient",
     "sounds": [
       "tameablebeasts:roly_poly_ambient"
     ]
   },
   "entity.roly_poly.roly_poly_interact": {
+    "subtitle": "subtitles.tameablebeasts.roly_poly.interact",
     "sounds": [
       "tameablebeasts:roly_poly_interact"
     ]
   },
   "entity.roly_poly.roly_poly_death": {
+    "subtitle": "subtitles.tameablebeasts.roly_poly.death",
     "sounds": [
       "tameablebeasts:roly_poly_death"
     ]
@@ -255,6 +295,7 @@
     ]
   },
   "entity.roly_poly.roly_poly_hurt": {
+    "subtitle": "subtitles.tameablebeasts.roly_poly.hurt",
     "sounds": [
       "tameablebeasts:roly_poly_hurt"
     ]
@@ -263,21 +304,25 @@
 
 
   "entity.giant_grasshopper.grasshopper_jump": {
+    "subtitle": "subtitles.tameablebeasts.grasshopper.jump",
     "sounds": [
       "tameablebeasts:grasshopper_jump"
     ]
   },
   "entity.giant_grasshopper.grasshopper_ambient": {
+    "subtitle": "subtitles.tameablebeasts.grasshopper.ambient",
     "sounds": [
       "tameablebeasts:grasshopper_ambient"
     ]
   },
   "entity.giant_grasshopper.grasshopper_interact": {
+    "subtitle": "subtitles.tameablebeasts.grasshopper.interact",
     "sounds": [
       "tameablebeasts:grasshopper_interact"
     ]
   },
   "entity.giant_grasshopper.grasshopper_death": {
+    "subtitle": "subtitles.tameablebeasts.grasshopper.death",
     "sounds": [
       "tameablebeasts:grasshopper_death"
     ]
@@ -288,6 +333,7 @@
     ]
   },
   "entity.giant_grasshopper.grasshopper_hurt": {
+    "subtitle": "subtitles.tameablebeasts.grasshopper.hurt",
     "sounds": [
       "tameablebeasts:grasshopper_hurt"
     ]
@@ -296,21 +342,25 @@
 
 
   "entity.argentavis.argentavis_ambient": {
+    "subtitle": "subtitles.tameablebeasts.argentavis.ambient",
     "sounds": [
       "tameablebeasts:argentavis_ambient"
     ]
   },
   "entity.argentavis.argentavis_interact": {
+    "subtitle": "subtitles.tameablebeasts.argentavis.interact",
     "sounds": [
       "tameablebeasts:argentavis_interact"
     ]
   },
   "entity.argentavis.argentavis_death": {
+    "subtitle": "subtitles.tameablebeasts.argentavis.death",
     "sounds": [
       "tameablebeasts:argentavis_death"
     ]
   },
   "entity.argentavis.argentavis_hurt": {
+    "subtitle": "subtitles.tameablebeasts.argentavis.hurt",
     "sounds": [
       "tameablebeasts:argentavis_hurt"
     ]
@@ -319,21 +369,25 @@
 
 
   "entity.crested_gecko.crested_gecko_ambient": {
+    "subtitle": "subtitles.tameablebeasts.crested_gecko.ambient",
     "sounds": [
       "tameablebeasts:crested_gecko_ambient"
     ]
   },
   "entity.crested_gecko.crested_gecko_interact": {
+    "subtitle": "subtitles.tameablebeasts.crested_gecko.interact",
     "sounds": [
       "tameablebeasts:crested_gecko_interact"
     ]
   },
   "entity.crested_gecko.crested_gecko_death": {
+    "subtitle": "subtitles.tameablebeasts.crested_gecko.death",
     "sounds": [
       "tameablebeasts:crested_gecko_death"
     ]
   },
   "entity.crested_gecko.crested_gecko_hurt": {
+    "subtitle": "subtitles.tameablebeasts.crested_gecko.hurt",
     "sounds": [
       "tameablebeasts:crested_gecko_hurt"
     ]
