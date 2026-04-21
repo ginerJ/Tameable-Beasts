@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -37,6 +38,7 @@ public class TameableBeasts {
 
         bus.addListener(this::setup);
         bus.addListener(this::setAttributes);
+        bus.addListener(this::registerSpawnPlacements);
 
         TBItemRegistry.TB_ITEMS.register(bus);
         TBAdvancementUtils.TB_ADVANCEMENT_SPRITES.register(bus);
@@ -72,50 +74,64 @@ public class TameableBeasts {
     private void setup(final FMLCommonSetupEvent event) {
 
         event.enqueueWork(TBPacketRegistry::register);
+    }
 
-        event.enqueueWork(() -> {
-            SpawnPlacements.register(TBEntityRegistry.RACOON.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING, RacoonEntity::checkRacoonSpawnRules);
+    private void registerSpawnPlacements(final SpawnPlacementRegisterEvent event) {
+        event.register(TBEntityRegistry.RACOON.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING, RacoonEntity::checkRacoonSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.PENGUIN.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PenguinEntity::checkPenguinSpawnRules);
+        event.register(TBEntityRegistry.PENGUIN.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PenguinEntity::checkPenguinSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.CHIKOTE.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ChikoteEntity::checkChikoteSpawnRules);
+        event.register(TBEntityRegistry.CHIKOTE.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ChikoteEntity::checkChikoteSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.SCARECROW_ALLAY.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        event.register(TBEntityRegistry.SCARECROW_ALLAY.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.FLYING_BEETLE.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ShinyBeetleEntity::checkFlyingBeetleSpawnRules);
+        event.register(TBEntityRegistry.FLYING_BEETLE.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ShinyBeetleEntity::checkFlyingBeetleSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.BEETLE_DRONE.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        event.register(TBEntityRegistry.BEETLE_DRONE.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.QUETZALCOATLUS.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, QuetzalcoatlusEntity::checkQuetzalSpawnRules);
+        event.register(TBEntityRegistry.QUETZALCOATLUS.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, QuetzalcoatlusEntity::checkQuetzalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.GIANT_GRASSHOPPER.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GrasshopperEntity::checkGrasshopperSpawnRules);
+        event.register(TBEntityRegistry.GIANT_GRASSHOPPER.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GrasshopperEntity::checkGrasshopperSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.GROUND_BEETLE.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GroundBeetleEntity::checkGroundBeetleSpawnRules);
+        event.register(TBEntityRegistry.GROUND_BEETLE.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GroundBeetleEntity::checkGroundBeetleSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.GIANT_ROLY_POLY.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RolyPolyEntity::checkRolyPolySpawnRules);
+        event.register(TBEntityRegistry.GIANT_ROLY_POLY.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RolyPolyEntity::checkRolyPolySpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.CRESTED_GECKO.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrestedGeckoEntity::checkCrestedGeckoSpawnRules);
+        event.register(TBEntityRegistry.CRESTED_GECKO.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrestedGeckoEntity::checkCrestedGeckoSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.FUR_GOLEM.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        event.register(TBEntityRegistry.FUR_GOLEM.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.ARGENTAVIS.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ArgentavisEntity::checkArgentavisSpawnRules);
+        event.register(TBEntityRegistry.ARGENTAVIS.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ArgentavisEntity::checkArgentavisSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
 
-            SpawnPlacements.register(TBEntityRegistry.GRAPTERANODON.get(), SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GrapteranodonEntity::checkGrapteraSpawnRules);
-        });
+        event.register(TBEntityRegistry.GRAPTERANODON.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GrapteranodonEntity::checkGrapteraSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private void setAttributes(final EntityAttributeCreationEvent event) {
